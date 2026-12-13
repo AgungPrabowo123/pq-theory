@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: third-order inverse-chi integral spectrum on all 155 three-planes",
+  "claim": "InverseChiIntegral.result proves in core Lean, imports [], with no dependencies that: the explicit five-bit inverse-chi formula really inverts standard chi on all 32 rows; every nonzero masked component has ANF degree exactly three; for each of 155 three-dimensional subspaces, the canonical-basis third derivative at base zero equals the plane integral; the complete inverse third-order integral spectrum is 64 nonzero planes for 10 special masks (unit masks plus cyclic distance-two pairs) and 80 for each other nonzero mask. Hence 2,320 of 4,805 mask/plane integrals are nonzero. This is the backward cubic counterpart to forward chi degree-two vanishing results.",
+  "novelty": "Closest public work is open PR #586 on inverse second-difference supports and #522 on forward-chi integrals/degree two; #625/#626 prove forward third derivatives vanish. They establish different orders, direction spaces and objects. This submission gives a complete inverse third-order spectrum, a nonzero 64/80 plane dichotomy, and ANF degree-three checks for all 31 masks rather than another second-difference census or a forward-degree restatement. The compact statement uses membership keys instead of 4,805 witnesses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+      "relationship": "Forward-chi integral census and sharp dimension-three vanishing threshold. This result studies the different inverse third-order object and its nonzero plane spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/586",
+      "relationship": "Inverse-chi second-difference plane supports. This submission is third order, proves cubic ANF degree, and supplies a distinct 64/80 census rather than reusing second-difference conclusions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/625",
+      "relationship": "Second derivatives of forward Keccak rounds and forward third-order vanishing. This contrasts with nonzero integrals of the inverse map only."
+    }
+  ],
+  "research_direction": "Summit T2: exact integral geometry and cubic-derivative census of inverse Keccak chi",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+        "authors": [
+          "theyschool"
+        ],
+        "relationship": "Prior forward-chi integral family and degree-two threshold, distinct from this inverse third-order spectrum.",
+        "priority_evidence": "Open PR titled exact integral census of Keccak chi row with dimension-three threshold",
+        "title": "Exact integral census of the Keccak chi row, sharp cube-dimension threshold 3"
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/586",
+        "authors": [
+          "tumhi4"
+        ],
+        "relationship": "Closest inverse second-difference census, contrasted with the new cubic ANF and third-order plane census.",
+        "priority_evidence": "Open PR titled inverse Keccak chi second-difference supports",
+        "title": "Inverse Keccak chi second-difference supports and zero incidence on 155 planes"
+      }
+    ],
+    "discovery_basis": "Surveyed recent open PRs through #651 and credited records, then compared closest bodies. Independently computed the forward permutation and inverse, grouped all 4,340 independent sorted triples into 155 exact eight-point spans, and obtained 64/80 integrals with total 2320. An independent audit additionally used reduced row-echelon matrices and full ANF degree checks. Two rejected lookup variants were discarded before the final definition. No external result is claimed as the source of this spectrum."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/inverse-chi-third-integral-spectrum.json",
+    "reproduce": "pnp check research/submissions/inverse-chi-third-integral-spectrum.json --lean under Policy v7. Inverse validity, full ANF degrees, canonical-plane derivative equality, and the 64/80 census are four separate kernel-decide lemmas. The canonical theorem is 24,620 bytes (limit 32,768)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cb140Efc704D92abdc57293B2069d9908Cb518B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Kimi K3.1 Pro",
+      "harness": "opencode"
+    },
+    "contributions": "AI-assisted: formal-target survey and collision check; independent Python enumeration and output-model debugging; authoring of the direct bit/ANF definitions, membership-key plane representation, and four Lean proofs; official-exporter measurement and splitting of kernel computations."
+  },
+  "limitations": "One five-bit inverse-chi row and its 155 linear three-dimensional subspaces only. It is not a 1600-bit six-round trail-weight lower bound and does not lift the dichotomy to full Keccak, QROM soundness or Ethereum protocol security. Third derivative equality is computed at base zero on one canonical basis per plane; ANF degree three implies general base/basis independence mathematically, but not every base is rechecked in the artifact. Math outside this finite Boolean row model is outside the claim."
+}
