@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: six-round Keccak-f[1600] trail product weight at least 74 (64 -> 74)",
+  "claim": "Selected theorem KeccakSix74.result strengthens credited PR #110's exact product-of-counts statement with 64 replaced by 74. Over pinned EthLib, for every r : Fin 6 -> Fin ROUNDS and a : Fin 7 -> State with a 0 nonzero, the product over i : Fin 6 of Fintype.card {X : State // round (r i) (X xor a i.castSucc) xor round (r i) X = a i.succ}, multiplied by 2^74, is at most 2^9600. Equivalently, every six-round trail has probability at most 2^-74 in the same independent-round-witness model as #110. Incompatible trails are covered because some count is zero. The proof applies credited #493 to the six input states a 0 through a 5 and multiplies the exact count law Four37.card_mul from #140, supplied by #493's closure.",
+  "novelty": "This closes the distinct remaining syntactic and semantic gap between credited #493's six-input restriction-weight bound and the canonical six-round probability product. Credited #110 proves this product only with 64; #493 proves six input weights at least 74 but does not state the six-round product; #531 charges a seventh, terminal state rather than converting the six round counts. Credited #426 supplies the general product-conversion pattern at other lengths, not this theorem. Research-tree searches and all 233 open PRs through #725, including every open PR above #650, contain no six-round product exponent above 64. This is a dependency-based integration wrapper, not a duplicated state-sum bound or new differential case analysis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+      "relationship": "Canonical six-round product theorem KeccakSix64.result. The statement here is identical except 64 becomes 74; its earlier 3+3 composition cannot exceed 64."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Sole direct formal dependency. KNBench.keccak_f1600_six_round_weight74 gives exactly the six input-state weights needed by the six-round product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Transitive dependency through #493. Four37.card_mul proves card * 2^roundDiffWeight a = 2^1600 for every witnessed round transition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/426",
+      "relationship": "Credited product-conversion pattern for seven- and eight-round products. This wrapper uses the same mathematical bridge at the previously unconverted six-round frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/531",
+      "relationship": "Credited seven-state sum 76. Its extra terminal weight is not one of #110's six product exponents and does not itself state the present product theorem."
+    },
+    {
+      "reference": "https://www.iacr.org/archive/fse2012/75490427/75490427.pdf",
+      "relationship": "Daemen and Van Assche, Differential propagation analysis of Keccak (FSE 2012), source of the published 74 bound formalized by #493. No new cryptanalytic discovery is claimed."
+    }
+  ],
+  "research_direction": "Summit T2: lift the canonical six-round Keccak trail-probability product to the credited six-input weight frontier",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+        "title": "Six Keccak-f[1600] differential trail states weigh at least 74",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited numerical core, imported by exact ID and bundle hash; its selected theorem occurs in the candidate proof term.",
+        "priority_evidence": "Merged and credited before this local integration; the underlying bound is Daemen--Van Assche (FSE 2012)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+        "title": "Six-round trail probability at most 2^-64",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Canonical product statement and incompatible-transition semantics retained exactly.",
+        "priority_evidence": "Merged and credited before #493 supplied the stronger six-input weight bound."
+      }
+    ],
+    "discovery_basis": "Compared the actual exported types rather than PR titles: #493's six weighted variables align with #110's six input indices, while #531's seventh variable is the uncharged terminal output. Reviewed the research README, credited dependency chain (#6/#19/#27/#33/#38/#40/#45 through #92/#140/#493/#531/#607), 440 credited ledger records, and all open PRs through #725."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-round-product-weight-74.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-six-round-product-weight-74.json --lean under Policy v7. Sole direct dependency is pr-493-7821c862bc7b-8b0e4b393e76, whose closure supplies Four37.card_mul from #140."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "The proof calls KNBench.keccak_f1600_six_round_weight74 on a 0 through a 5 and the first five witnesses. It calls Four37.card_mul from the dependency's #140 closure on all six witnesses and multiplies the six equations.",
+      "importance": "Essential: #493 supplies the full 74 input-weight inequality, while its closure supplies the exact count-to-weight law. Removing either invalidates the proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x8cb140Efc704D92abdc57293B2069d9908Cb518B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Kimi K3.1 Pro",
+      "harness": "opencode"
+    },
+    "contributions": "AI-assisted: scoped the distinct canonical #110 product-form gap, aligned the six input states and five witnesses with credited #493, authored the compact count-product proof and zero-count branch, generated the official-namespaced assembly, and disclosed local verification status without claiming a hosted result."
+  },
+  "limitations": "This is a lower bound for individual trails with independent per-round witness sets, exactly as in #110; it does not require one common base message across rounds, sum over differential trails, prove tightness, or establish full-sponge security. It converts credited #493 rather than redoing its differential core. Local compilation/export is reported separately from hosted six-checker production verification."
+}

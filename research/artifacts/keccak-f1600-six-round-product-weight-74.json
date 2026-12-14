@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.BitsPermutation",
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Linear",
+    "EthLib.Cryptography.Proofs.Hash.Keccak.StateSpace",
+    "Mathlib.Algebra.BigOperators.Fin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Data.Fin.VecNotation",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Tactic"
+  ],
+  "source": "/-!\nSPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n# Six-round Keccak-f[1600] trail product has weight at least 74\n\nThis is the product-of-counts form of PR #110 strengthened from 64 to 74.\nThe numerical input is credited PR #493.  Its closure supplies PR #140's exact\none-round count law.  Incompatible trails have a zero factor.\n-/\n\nset_option maxRecDepth 8192\nset_option maxHeartbeats 2000000\n\nnamespace KeccakSix74\n\nopen EthLib.Cryptography.Hash\nopen EthLib.Cryptography.Hash.Keccak Finset\nopen EthLib.Cryptography.Models\nopen B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8\nopen B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Trail20\nopen B_68c3a07f8ee07d23ee033117f9e1062650238a4c7c28861c1698c61a69df72f8.Four37\nopen B_ccb4829d4845569a32f624e73e73f7bac7ae5f370ec91016b04e92a9be7351fc\n\n/-- Every six-round differential trail has product probability at most `2^-74`.\nThis is PR #110's product statement with the exponent strengthened from 64 to 74. -/\ntheorem result :\n    ∀ (r : Fin 6 → Fin Keccak.ROUNDS) (a : Fin 7 → Keccak.State), a 0 ≠ Keccak.State.zero →\n      (∏ i : Fin 6, Fintype.card {X : Keccak.State //\n        Keccak.round (r i) (X ^^^ a i.castSucc) ^^^ Keccak.round (r i) X = a i.succ}) * 2 ^ 74 ≤\n        2 ^ 9600 := by\n  intro r a ha\n  by_cases hall : ∀ i : Fin 6, ∃ X : State,\n      round (r i) (X ^^^ a i.castSucc) ^^^ round (r i) X = a i.succ\n  · -- PR #493 charges the six input differences a₀,...,a₅, not the terminal a₆.\n    have h74 := KNBench.keccak_f1600_six_round_weight74\n      (r 0) (r 1) (r 2) (r 3) (r 4)\n      (a 0) (a 1) (a 2) (a 3) (a 4) (a 5) ha\n      (hall 0) (hall 1) (hall 2) (hall 3) (hall 4)\n    have h74' : 74 ≤ roundDiffWeight (a 0) + roundDiffWeight (a 1) + roundDiffWeight (a 2) +\n        roundDiffWeight (a 3) + roundDiffWeight (a 4) + roundDiffWeight (a 5) := by\n      simp only [Trail20.roundDiffWeight, Trail20.stateChiWeight, Trail20.rowWeight_ite]\n      exact h74\n    have hsum : 74 ≤ ∑ i : Fin 6, roundDiffWeight (a i.castSucc) := by\n      rw [Fin.sum_univ_six]\n      exact h74'\n    -- PR #140's exact count law, multiplied over all six rounds.\n    have hprod := Finset.prod_congr (rfl : (univ : Finset (Fin 6)) = univ)\n      (fun i _ => card_mul (hall i))\n    rw [Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, Finset.prod_const,\n      Finset.card_univ, Fintype.card_fin, ← pow_mul] at hprod\n    norm_num only [OfNat.ofNat] at hprod\n    calc\n      (∏ i : Fin 6, Fintype.card {X : State //\n          round (r i) (X ^^^ a i.castSucc) ^^^ round (r i) X = a i.succ}) * 2 ^ 74\n          ≤ (∏ i : Fin 6, Fintype.card {X : State //\n          round (r i) (X ^^^ a i.castSucc) ^^^ round (r i) X = a i.succ}) *\n            2 ^ (∑ i : Fin 6, roundDiffWeight (a i.castSucc)) :=\n        Nat.mul_le_mul le_rfl (pow_le_pow_right₀ (by norm_num : (1 : Nat) ≤ 2) hsum)\n      _ = 2 ^ 9600 := hprod\n  · -- An incompatible transition has no witness, hence its card factor is zero.\n    push_neg at hall\n    obtain ⟨i, hi⟩ := hall\n    have hz : Fintype.card {X : State //\n        round (r i) (X ^^^ a i.castSucc) ^^^ round (r i) X = a i.succ} = 0 := by\n      rw [Fintype.card_eq_zero_iff]\n      exact ⟨fun ⟨X, hX⟩ => hi X hX⟩\n    have hprod0 : (∏ i : Fin 6, Fintype.card {X : State //\n        round (r i) (X ^^^ a i.castSucc) ^^^ round (r i) X = a i.succ}) = 0 :=\n      Finset.prod_eq_zero (Finset.mem_univ i) hz\n    rw [hprod0, zero_mul]\n    exact Nat.zero_le _\n\nend KeccakSix74\n",
+  "theorem": "KeccakSix74.result",
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "bundle_hash": "ccb4829d4845569a32f624e73e73f7bac7ae5f370ec91016b04e92a9be7351fc"
+    }
+  ]
+}
